@@ -1,0 +1,21 @@
+### Create Account
+POST http://localhost:8086/api/accounts?name=Pallavi
+
+### Deposit
+POST http://localhost:8086/api/transactions/deposit?accountNumber=4&amount=5000
+
+### Withdraw
+POST http://localhost:8086/api/transactions/withdraw?accountNumber=4&amount=1000
+
+### Check Balance
+GET http://localhost:8086/api/accounts/9999
+
+### Transaction History
+GET http://localhost:8086/api/transactions/4
+
+### Insufficient Balance
+POST http://localhost:8086/api/transactions/withdraw?accountNumber=4&amount=5000
+
+### Invalid Amount
+POST http://localhost:8086/api/transactions/deposit?accountNumber=4&amount=-500
+

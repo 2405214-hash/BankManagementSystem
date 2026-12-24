@@ -264,4 +264,92 @@ public class BankService {
 
         return history;
     }
+    public Map<String, Object> checkLoanEligibility(int accountNumber) {
+
+        BankAccount account = getAccount(accountNumber);
+
+        if (account == null) {
+            throw new RuntimeException("Account not found!");
+        }
+
+        List<Map<String, Object>> history =
+                getTransactionHistory(accountNumber);
+
+        int totalTransactions = history.size();
+        int depositCount = 0;
+        int withdrawalCount = 0;
+
+        long totalDeposits = 0;
+        long totalWithdrawals = 0;
+
+        for (Map<String, Object> transaction : history) {
+
+            String type = (String) transaction.get("type");
+            long amount = ((Number) transaction.get("amount")).longValue();
+
+            if ("DEPOSIT".equalsIgnoreCase(type)) {
+                depositCount++;
+                totalDeposits += amount;
+            } else if ("WITHDRAWAL".equalsIgnoreCase(type)) {
+                withdrawalCount++;
+                totalWithdrawals += amount;
+            }
+        }
+
+        long balance = account.getBalance();
+
+        int score = 40;
+
+        if (totalTransactions >= 10) {
+            score += 20;
+        } else if (totalTransactions >= 5) {
+            score += 12;
+        } else if (totalTransactions >= 3) {
+            score += 7;
+        }
+
+        if (depositCount >= 3) {
+            score += 10;
+        } else if (depositCount >= 1) {
+            score += 5;
+        }
+
+        if (totalDeposits > totalWithdrawals) {
+            score += 10;
+        }
+
+        if (balance >= 10000) {
+            score += 15;
+        } else if (balance >= 5000) {
+            score += 10;
+        } else if (balance > 0) {
+            score += 5;
+        }
+
+        score = Math.min(score, 100);
+
+        String status;
+
+        if (totalTransactions < 3) {
+            status = "Insufficient transaction history";
+        } else if (score >= 60 && balance > 0) {
+            status = "Eligible to apply (preliminary)";
+        } else {
+            status = "Not eligible under current prototype criteria";
+        }
+
+        Map<String, Object> result = new HashMap<>();
+
+        result.put("accountNumber", accountNumber);
+        result.put("accountHolder", account.getAccountHolder());
+        result.put("assessmentScore", score);
+        result.put("totalTransactions", totalTransactions);
+        result.put("totalDeposits", totalDeposits);
+        result.put("totalWithdrawals", totalWithdrawals);
+        result.put("currentBalance", balance);
+        result.put("status", status);
+        result.put("note", "This is an indicative prototype assessment, not an actual CIBIL score or loan approval.");
+
+        return result;
+    }
 }

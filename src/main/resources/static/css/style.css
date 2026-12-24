@@ -389,7 +389,7 @@ button:active {
 
 .operations {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
 }
 
@@ -427,6 +427,112 @@ button:active {
     color: var(--pink);
     background: rgba(232, 121, 185, 0.13);
 }
+
+.loan-card .action-icon {
+    color: var(--cyan);
+    background: rgba(66, 217, 208, 0.12);
+}
+
+
+/* LOAN ELIGIBILITY RESULT */
+
+.loan-result {
+    margin-top: 20px;
+    display: grid;
+    gap: 13px;
+}
+
+.loan-score-panel {
+    background: linear-gradient(120deg, #174f5c, #26364c);
+    border: 1px solid rgba(66, 217, 208, 0.2);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.loan-score-panel span:first-child {
+    display: block;
+    color: #b8d2dc;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.loan-score-panel h2 {
+    display: inline-block;
+    font-size: 38px;
+    color: var(--cyan);
+    margin: 8px 5px 0 0;
+}
+
+.loan-score-panel span:last-child {
+    display: inline-block;
+    color: #b8d2dc;
+    font-size: 13px;
+}
+
+.loan-status {
+    padding: 12px 14px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.loan-status.is-eligible {
+    color: var(--cyan);
+    background: rgba(66, 217, 208, 0.10);
+    border: 1px solid rgba(66, 217, 208, 0.22);
+}
+
+.loan-status.is-review {
+    color: #f0c47b;
+    background: rgba(240, 196, 123, 0.09);
+    border: 1px solid rgba(240, 196, 123, 0.2);
+}
+
+.loan-holder {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.loan-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.loan-metric {
+    background: #101925;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px;
+    min-width: 0;
+}
+
+.loan-metric span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 8px;
+}
+
+.loan-metric strong {
+    display: block;
+    color: var(--text);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.loan-note {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+    padding: 11px;
+    background: rgba(255, 255, 255, 0.025);
+    border-radius: 8px;
+}
+
 
 .card h2 {
     font-size: 16px;

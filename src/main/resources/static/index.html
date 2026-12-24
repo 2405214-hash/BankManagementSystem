@@ -162,7 +162,20 @@
 
                         <button onclick="withdrawMoney()">Withdraw →</button>
                     </div>
+                    <div class="card loan-card">
+                        <div class="action-icon">₹</div>
+                        <h2>Loan Eligibility</h2>
+                        <p>Check your preliminary loan eligibility.</p>
 
+                        <input type="number" id="loanAccountNumber"
+                               placeholder="Enter Account Number">
+
+                        <button onclick="checkLoanEligibility()">
+                            Check Eligibility →
+                        </button>
+
+                        <div id="loanResult"></div>
+                    </div>
                 </div>
             </section>
 

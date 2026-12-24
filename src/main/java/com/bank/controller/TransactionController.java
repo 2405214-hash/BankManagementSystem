@@ -23,6 +23,14 @@ public class TransactionController {
 
         return bankService.getTransactionHistory(accountNumber);
     }
+
+    @GetMapping("/loan-eligibility/{accountNumber}")
+    public Map<String, Object> checkLoanEligibility(
+            @PathVariable int accountNumber) {
+
+        return bankService.checkLoanEligibility(accountNumber);
+    }
+
     @PostMapping("/deposit")
     public String deposit(
             @RequestParam int accountNumber,

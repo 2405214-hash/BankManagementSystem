@@ -194,3 +194,104 @@ async function loadHistory() {
         message.textContent = error.message;
     }
 }
+
+
+async function checkLoanEligibility() {
+    const accountNumber =
+        document.getElementById("loanAccountNumber").value.trim();
+
+    const resultDiv = document.getElementById("loanResult");
+
+    if (!accountNumber || Number(accountNumber) <= 0) {
+        resultDiv.textContent = "Please enter a valid account number.";
+        return;
+    }
+
+    resultDiv.className = "loan-result";
+    resultDiv.textContent = "Checking loan eligibility...";
+
+    try {
+        const response = await fetch(
+            `${API}/api/transactions/loan-eligibility/${accountNumber}`
+        );
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(
+                errorData.message || "Unable to check loan eligibility."
+            );
+        }
+
+        const result = await response.json();
+        resultDiv.replaceChildren();
+
+        // Score section
+        const scorePanel = document.createElement("div");
+        scorePanel.className = "loan-score-panel";
+
+        const scoreLabel = document.createElement("span");
+        scoreLabel.textContent = "INDICATIVE ASSESSMENT SCORE";
+
+        const scoreValue = document.createElement("h2");
+        scoreValue.textContent = `${result.assessmentScore}`;
+
+        const scoreOutOf = document.createElement("span");
+        scoreOutOf.textContent = "/ 100";
+
+        scorePanel.append(scoreLabel, scoreValue, scoreOutOf);
+
+        // Eligibility status
+        const status = document.createElement("div");
+        status.className = "loan-status " +
+            (result.status.includes("Eligible to apply")
+                ? "is-eligible" : "is-review");
+
+        status.textContent = result.status;
+
+        // Account holder
+        const holder = document.createElement("p");
+        holder.className = "loan-holder";
+        holder.textContent = `Account Holder: ${result.accountHolder}`;
+
+        // Financial details
+        const metrics = document.createElement("div");
+        metrics.className = "loan-metrics";
+
+        const items = [
+            ["Transactions", result.totalTransactions],
+            ["Total Deposits", `₹${Number(result.totalDeposits).toFixed(2)}`],
+            ["Total Withdrawals", `₹${Number(result.totalWithdrawals).toFixed(2)}`],
+            ["Current Balance", `₹${Number(result.currentBalance).toFixed(2)}`]
+        ];
+
+        items.forEach(([label, value]) => {
+            const item = document.createElement("div");
+            item.className = "loan-metric";
+
+            const heading = document.createElement("span");
+            heading.textContent = label;
+
+            const amount = document.createElement("strong");
+            amount.textContent = value;
+
+            item.append(heading, amount);
+            metrics.appendChild(item);
+        });
+
+        // Disclaimer
+        const note = document.createElement("p");
+        note.className = "loan-note";
+        note.textContent = result.note;
+
+        resultDiv.append(
+            scorePanel,
+            status,
+            holder,
+            metrics,
+            note
+        );
+
+    } catch (error) {
+        resultDiv.textContent = error.message;
+    }
+}
